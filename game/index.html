@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordmash — Guess the Mash-Up Word</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>WORDMASH</h1>
+      <p class="tagline">Two words walk in. One word walks out.</p>
+    </div>
+    <div class="hud">
+      <span class="chip" id="hud-round">Round 1/5</span>
+      <span class="chip" id="hud-score">0 pts</span>
+      <span class="chip" id="hud-streak">🔥 0</span>
+      <span class="chip" id="hud-time">0:00</span>
+      <button class="chip btn" id="sound-btn">🔊 Sound on</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="clue" aria-label="Clue">
+      <div class="clue-label">MASH-UP OF</div>
+      <div class="clue-words" id="clue-words">breakfast + lunch</div>
+      <div class="clue-def" id="clue-def">A late-morning meal that is both breakfast and lunch.</div>
+      <div class="clue-length" id="clue-length">6 letters</div>
+    </section>
+
+    <div id="grid" class="grid" aria-label="Guesses"></div>
+    <p id="message" class="message" role="status"></p>
+
+    <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="hint-btn">💡 Hint (−15) · 2 left</button>
+      <button class="btn" id="skip-btn">Skip round</button>
+      <button class="btn" id="howto-btn">How to play</button>
+    </div>
+  </main>
+</div>
+
+<div id="overlay-howto" class="overlay">
+  <div class="panel">
+    <h2>How to play WORDMASH</h2>
+    <p class="lede">Every round mashes <strong>two words into one</strong>. Guess the mashed-up word!</p>
+    <ol class="rules">
+      <li>Read the two source words and the definition — e.g. <strong>breakfast + lunch</strong>.</li>
+      <li>Type a guess of the right length and press <strong>ENTER</strong>. You get <strong>6 guesses</strong> per round.</li>
+      <li>Each letter lights up: <span class="swatch correct">green</span> = right letter, right spot; <span class="swatch present">yellow</span> = in the word, wrong spot; <span class="swatch absent">grey</span> = not in the word.</li>
+      <li>Solve it for <strong>100 points</strong>, plus a bonus for guesses left and for your streak.</li>
+      <li>Stuck? A <strong>hint</strong> reveals one letter (−15 pts) or <strong>skip</strong> the round (0 pts).</li>
+    </ol>
+    <div class="example">
+      <div class="example-label">Example — the word is BRUNCH:</div>
+      <div class="tile-row demo">
+        <div class="tile correct">B</div><div class="tile correct">R</div><div class="tile absent">A</div><div class="tile correct">N</div><div class="tile correct">C</div><div class="tile correct">H</div>
+      </div>
+      <p class="example-note">Guess BRANCH: B, R, N, C, H are right; A is not in BRUNCH.</p>
+    </div>
+    <p class="controls">⌨️ Type with your keyboard or tap the keys below · 5 rounds per game · 59 real mash-ups in the bank</p>
+    <button class="btn primary big" id="start-btn">▶ Start playing</button>
+  </div>
+</div>
+
+<div id="overlay-round" class="overlay hidden">
+  <div class="panel">
+    <h2 id="round-title">You got it!</h2>
+    <p id="round-answer" class="lede"></p>
+    <p id="round-points" class="points"></p>
+    <button class="btn primary big" id="round-next">Next round →</button>
+  </div>
+</div>
+
+<div id="overlay-end" class="overlay hidden">
+  <div class="panel">
+    <h2>Game over!</h2>
+    <p id="end-verdict" class="lede"></p>
+    <p class="points big" id="end-score"></p>
+    <p id="end-won"></p>
+    <p id="end-streak"></p>
+    <p id="end-time"></p>
+    <button class="btn primary big" id="again-btn">↻ Play again</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
